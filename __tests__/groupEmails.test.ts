@@ -14,6 +14,7 @@ describe('the group emails', () => {
     const housing = emails.find(email => email.name === 'Housing Assignment (send Dec 15)');
     expect(housing?.recipient_source).toBe('campers');
     expect(housing?.subject).toBe('Camp Harmony Housing Assignment and important info');
+    expect(housing?.filter_expression).toBe('camper.lodging');
   });
 
   describe.each(emails.map(email => [email.name, email] as const))('%s', (_name, email) => {
