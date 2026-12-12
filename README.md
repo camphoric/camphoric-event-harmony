@@ -31,10 +31,11 @@ scripts/smoke-test-package.sh   # pack it, install it, and load it from its buil
 ```
 
 The event's source is TypeScript; the published package is its build (`dist/`) and its report
-templates (`reports/`). The spec is a **peer dependency** (`^1.0.0`), so Camphoric's importer loads
-one copy of it for every event; a spec major this event doesn't follow fails to install rather than
-nesting a second copy. Camphoric's `RELEASE.md` ("What a spec version means") describes how a new
-spec major is rolled out.
+templates (`reports/`). The spec is a **peer dependency** (`^1.0.0 || ^2.0.0`: the event meets
+both majors, as it defines no custom charge types, whose names spec 2 narrows), so Camphoric's
+importer loads one copy of it for every event; a spec major this event doesn't follow fails to
+install rather than nesting a second copy. Camphoric's `RELEASE.md` ("What a spec version
+means") describes how a new spec major is rolled out.
 
 To add generated registrations to an event imported into a running Camphoric, with an Admin's
 personal access token (here minted in Camphoric's development stack, beside this checkout; it
