@@ -1,0 +1,124 @@
+{#- Each camper's housing assignment and what to know before camp, sent to every
+    camper around December 15 (#8). Its year and nights come from the event; the rest
+    of its text (deadlines, bus days, carpool link, COVID rules) is this year's, so
+    review it each year. -#}
+{%- set year = event.start | date('%Y') | int -%}
+{%- set places = camper.lodging.path_names if camper.lodging else [] -%}
+Dear {{ camper.attributes.first_name }},
+
+Welcome to Camp Harmony {{ year }}-{{ ((year + 1) | string)[2:] }}! Please be sure to read this entire email - we strongly suggest you print it out and bring it with you to camp.
+
+We look forward to ringing in the New Year with you at Camp Newman, 4088 Porter Creek Road, Santa Rosa.
+
+You are assigned to stay the following nights:
+
+| **Name** | **Location** |{% for night in event.nights %} **{{ night | date('%a') }}** **{{ night.month }}/{{ night.day }}** |{% endfor %}
+| :--- | :--- |{% for night in event.nights %} :---: |{% endfor %}
+| {{ (camper.attributes.first_name ~ ' ' ~ camper.attributes.last_name) | md_cell }} | {{ (places[:2] | join(': ')) | md_cell }} |{% for night in event.nights %} {{ '✔️' if night in (camper.stay or []) }} |{% endfor %}
+
+{% if 'Village 2' in places -%}
+Village 2 rooms include linens (fitted and top sheet, pillowcase, pillow, blanket and towel).
+{%- else -%}
+You are renting linens: {{ 'Yes' if camper.attributes.linens in (true, 'Yes') else 'No' }}. If you are not renting linens you need to bring pillow & pillowcase, a sleeping bag or sheets & blankets, and towel.
+{%- endif %}
+
+We have done our best to place you in a situation that will work for you. Please do not email the registrars before camp asking who is in your cabin. Your exact assignment will be given to you when you arrive at camp. All cabins are equipped with electrical outlets, bathrooms and heat. If you have a CPAP machine, please bring an extension cord.
+
+
+**COVID TESTING:**
+
+Because you will be exposed to a large group of people traveling from lots of different places, COVID-19 and flu vaccinations are strongly recommended for everyone ages 6 months and older per CDC guidelines.
+
+* **Each camper 2 years and older will need to take a rapid COVID test no more than 8 hours BEFORE they arrive at Camp and show proof of a negative result.** We recommend you purchase a test for flu, RSV and Covid. **Take a photo of your test with your cell phone. If you do not have a cell phone, write the date and time you took the test on the test itself, seal it in a ziploc bag and bring it to Camp.  (There is no parking area for you to test when you arrive at Camp. Please test before you arrive.)**
+* **Confirm that everyone in your car has tested negative before driving to camp. If anyone in a car tests positive the entire car will be refused admission.**
+* **NEW THIS YEAR: Campers staying longer than 2 nights will take a COVID test 48 hours after arriving at camp. All campers should plan to bring rapid COVID tests with them.**
+
+ARRIVAL:
+
+You should plan to arrive between 2pm and 6pm on the first day you are registered for camp. Gates will be locked between 10pm and 8am each night.  No one will be admitted to camp between those hours.
+
+Each day you are registered runs from 2pm to 2pm the following day, and you receive dinner (6-7pm), breakfast (8:30-10am) and lunch (1-2pm). A volunteer will greet you, show you where to park and direct you to registration.
+
+PARKING:
+
+If you drive a car to camp, you will need your vehicle license plate number at the registration desk!
+
+Parking is extremely limited, and we ask you to carpool if at all possible. To find a carpool or to offer a ride, please use our new carpool app: http://www.groupcarpool.com/t/rs86n0
+
+1. If you can offer a ride, click the blue ADD button to add your information. We already have several people who need rides!
+2. If you need a ride, click the green JOIN button to the ride that fits your needs.
+3. If you need a ride, but there is nothing suitable for you yet, click the yellow WAITLIST button.
+
+When you arrive, you will be directed where to park to unload, then directed to long-term parking. Please let the parking attendant know if you have mobility issues. Driving around camp is limited to arrivals and departures; a bus will be transporting campers around camp.
+
+THE BUS:
+
+Camp Newman is located in the foothills above Santa Rosa, and some buildings are up a slope. A map of Camp can be found [here](https://newmanretreats.org/retreat-center-map/). The bus will make a one-way loop around camp approximately every 10-15 minutes to carry campers and their instruments, and will run extra-late on New Year’s Eve.  Bus hours are:
+
+Tuesday - 2:30 pm - 12:30 am
+
+Wednesday (NYE) - 8:30 am - 1:30 am
+
+Thursday-Saturday - 8:30 am - 12:30 am
+
+Sunday - 8:45 am - 12:45 noon
+
+NO DROP-INS. We're very sorry, but due to Camp Newman regulations, we cannot accept anyone who isn’t registered, and registration is now closed. If you have friends who want to come to camp but did not register by the deadline, have them join the SFFMC so they get notifications of next year’s camp.
+
+WHAT TO BRING: Bedding & towels for each camper (unless you are renting linens or in Village 2), clothes for different kinds of weather (rain gear, warm coat & hat, umbrella), COVID TESTS, masks (in case you or others become sick), earplugs, songs, musical instruments and books, soft sole dance shoes for indoor use only, a coffee/drink mug for each attendee. If you like to sip beverages during workshops, please bring your own traveler's mug with lid, and bring your own wee glass if you care to share spirits passed from a bottle. Clothes hangers. A stadium seat or cushion for the unupholstered folding chairs. A flashlight or headlamp and extra batteries: Camp Newman main paths are lighted, but it’s good to be prepared! A headlamp/flashlight can also be helpful if you are sharing a cabin, so you can avoid turning on the overhead light when returning late at night.
+
+Optional: Some folks like to dress up on New Year’s Eve: ballgown or tux or just a whimsical hat, all are welcome! Some bring their own table decorations for New Year’s Eve. Decorations such as lights for your cabin should involve no nails, tacks, staples or tape, and no loose glitter.
+
+Please be conscientious of how much you bring, as there will be very little space for storage in the cabins and lodge rooms.
+
+DO NOT BRING: radios, TV's, CD players, or beeping things. NO smoking (cigarette or pot), candles or open flames of any kind are permitted in cabins or bathrooms, and NO GLITTER - these are Camp Newman rules, and they own the site! ABSOLUTELY NO PETS.
+
+DIETARY NEEDS AND FOOD ALLERGIES
+
+Newman kitchen staff will be preparing all our meals at camp. They have received camper requests for special diets (vegetarian, vegan, gluten-free). If you have dietary restrictions beyond these, there are refrigerators and microwaves in some buildings. If you need to cook or store food at camp, please email campnewharmony@gmail.com before camp and we can find you space.
+
+CHORES
+
+This is a volunteer-run Camp and its smooth operation depends on your participation. In order to have a successful camp and keep prices from being higher, we need **everyone** to sign up for chore hours. There are chores for every ability.  Those with strong backs and legs are particularly encouraged to plan on staying for an extra hour or two at the end of camp to help with take-down. You will be receiving another email with more detail about chore sign-ups.
+
+WORKSHOPS & CAMP ACTIVITIES
+
+All workshops are volunteer-led, and leading a workshop does not count as a chore! Anyone is welcome to lead a workshop. Workshops for beginners of all kinds are always appreciated. Please consider leading one! The deadline for online signups is past, but workshops can be added at camp, spaces permitting.
+
+The Workshop Schedule is a work in progress which can be found online [here](https://tinyurl.com/HarmonySchedule). You will be able to access the schedule online at camp or take a photo with your phone; paper copies will be posted at all workshop spaces.
+
+Workshops will not conflict with meals; courtesy and patience in the crowded dining hall will be appreciated.
+
+Each evening we will have a concert and a dance. Group singing also occurs each evening, and instrumental jamming and other musical serendipity occur at any hour. We will have an Arts & Crafts table in the kitchen next to the Dance Hall, and weather permitting there will be at least one s’mores night at one of the camp’s outdoor gas firepits.
+
+We invite you to participate in a wide variety of activities and to try new experiences. Sing along on the choruses or enjoy listening to the jam sessions even if you don't think you're a musician. If you've never danced before, we welcome you to give it a try (dances will be taught in various workshops). We encourage everyone to share in the spirit of Harmony by welcoming beginners and newcomers. All campers have agreed to read and follow Camp Harmony’s [Etiquette document](https://docs.google.com/document/d/1SFptLv4V84lso9yqTWT49s__W3elnUQn/edit?usp=sharing&ouid=112175546889387017762&rtpof=true&sd=true) and [Code of Conduct](https://www.sffmc.org/code-of-conduct/) and we encourage you to review them before camp. Our Camp Harmony Committee has put a lot of effort into planning Camp for all of us, and this year we will be easily identifiable by gold ribbons on our buttons, and a poster with our photos in the dining hall. If you encounter behavior which makes you uncomfortable, please approach one of us.
+
+IN CASE OF EMERGENCY
+
+Wifi service is much improved at Camp Newman, though cell service is unreliable. Your cell phone should work throughout camp if you enable wifi calling before you arrive.  In case of emergency, the Camp Newman phone number is 415-392-7080. Voicemail is checked regularly, and messages can be delivered during mealtimes.
+
+We will have a Health & Safety officer onsite who is certified in CPR, AED and First Aid. For minor incidents, we have a small first aid kit at the Registration table.
+
+IF YOU LEAVE CAMP EARLY
+
+If you experience symptoms or become ill at camp, we ask that you mask and quarantine and leave as soon as possible. A quarantine area will be made available if you are unable to leave camp immediately.
+
+If you must leave Camp earlier than planned, please send an email to campnewharmony@gmail.com. Tell us who is leaving and when you left Camp. At the end of camp we must give an accurate accounting to Newman staff for all used and unused camper-days, so it is important to let us know that you (and your family) are no longer at Camp.
+
+CANCELLATIONS AND REFUNDS
+
+Any registered camper can cancel for any reason by December 12th and receive a full refund minus a $25 per-camper administration fee.
+
+If you are sick or experiencing symptoms, do not come to camp.  If you begin to experience symptoms at camp, we ask that you notify registration and leave immediately. This year, Camp Newman will charge us full price for all campers, regardless of whether campers leave or cancel due to illness.  If you cancel due to illness, we will refund you 50% of your registration minus a $25 per-camper administration fee.
+
+Camp Harmony’s full Covid & Cancellation policy is [here](https://docs.google.com/document/d/134EIqyOK5xXswp5EEbNRw0gBrr-TvUsh/edit?usp=sharing&ouid=112175546889387017762&rtpof=true&sd=true).
+
+Requests for refund must be made in writing by emailing campnewharmony@gmail.com. All written requests for refunds must be sent by 1-11-26. IMPORTANT: PLEASE USE THE WORDS "HARMONY CANCELLATION" IN THE SUBJECT LINE.
+
+We look forward to seeing you at Camp Harmony!
+
+Sincerely,
+
+Margaret Miles, Camp Harmony Registrar
+
+campnewharmony@gmail.com

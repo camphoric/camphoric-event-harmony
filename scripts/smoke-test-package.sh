@@ -19,12 +19,13 @@ npm pack --silent --pack-destination "$TMP" > /dev/null
 cd "$TMP"
 TARBALL=$(ls ./*.tgz)
 
-# The tarball holds the build and the report templates (when the event has
+# The tarball holds the build and the report and email templates (when the event has
 # any), not the bulk script, the tests or the configs.
 tar -tzf "$TARBALL" > files.txt
 grep -q '^package/dist/index\.js$' files.txt
 grep -q '^package/dist/index\.d\.ts$' files.txt
 if [ -d "$ROOT/reports" ]; then grep -q '^package/reports/' files.txt; fi
+if [ -d "$ROOT/emails" ]; then grep -q '^package/emails/' files.txt; fi
 UNWANTED='__tests__|e2e/|scripts/|addRegistrations|jest\.config|playwright\.config|tsconfig|eslint\.config|\.github'
 if grep -qE "$UNWANTED" files.txt; then
   echo "$TARBALL holds files it shouldn't:" >&2

@@ -18,6 +18,7 @@ import registration_ui_schema from './registrationUISchema.ts';
 import registration_error_messages from './registrationErrorMessages.ts';
 import lodgings from './lodgings.ts';
 import reports from './reports.ts';
+import email_templates from './emails.ts';
 import makeRegistrations from './testRegistrations.ts';
 import { dates, lengthInDays, yearDisplay } from './dates.ts';
 
@@ -61,6 +62,7 @@ const data: EventImport = {
   lodgings,
   reports,
   registration_types,
+  email_templates,
 };
 
 if (process.env.PAYPAL_CLIENT_ID) {
