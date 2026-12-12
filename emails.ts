@@ -16,10 +16,13 @@ const emails: GroupEmail[] = [
     name: 'Housing Assignment (send Dec 15)',
     subject: 'Camp Harmony Housing Assignment and important info',
     body: readFile('Housing-Assignment.j2'),
-    // One email per camper, with their own lodging and nights. The server
-    // sends an address only once, so a camper who shares an address with an
-    // earlier one is skipped (listed as a duplicate in the audience).
+    // One email per camper, with their own lodging and nights. Camphoric
+    // releases up to v0.21 send an address only once, so a camper who shares
+    // an address with an earlier one is skipped (listed as a duplicate in the
+    // audience); camphoric/camphoric#1062 sends each camper their own.
     recipient_source: 'campers',
+    // Only campers who have been housed: the audience lists the others
+    filter_expression: 'camper.lodging',
   },
 ];
 
